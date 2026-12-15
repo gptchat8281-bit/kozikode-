@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Kozhikode | Tourism</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f6ef;
+      color: #17323a;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 8%;
+      color: white;
+      background: #063f4c;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-family: Georgia, serif;
+      font-weight: bold;
+    }
+
+    .navbar button {
+      margin-left: 10px;
+      padding: 8px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      background: transparent;
+      font-weight: bold;
+    }
+
+    .navbar button:hover,
+    .navbar button.active {
+      color: #f5bd45;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.5s;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(4, 62, 75, 0.75), rgba(4, 62, 75, 0.88)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+    }
+
+    .hero h1 {
+      margin: 10px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(45px, 8vw, 90px);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      color: #063f4c;
+      background: #f5bd45;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .hero button:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 0;
+    }
+
+    h2 {
+      color: #087e8b;
+      font-family: Georgia, serif;
+      font-size: 34px;
+    }
+
+    .description {
+      max-width: 780px;
+      color: #607577;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      overflow: hidden;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #063f4c;
+    }
+
+    .tag {
+      color: #087e8b;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #087e8b;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    .story {
+      margin-top: 20px;
+      padding: 25px;
+      border-left: 5px solid #f5bd45;
+      border-radius: 0 12px 12px 0;
+      background: white;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .story h2 {
+      margin-top: 0;
+    }
+
+    .info-box {
+      padding: 25px;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    }
+
+    .map {
+      width: 100%;
+      height: 370px;
+      border: none;
+      border-radius: 15px;
+    }
+
+    .notice {
+      padding: 18px;
+      border-radius: 10px;
+      color: #665019;
+      background: #fff0c8;
+    }
+
+    footer {
+      padding: 25px;
+      color: white;
+      background: #063f4c;
+      text-align: center;
+    }
+
+    @media (max-width: 750px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .navbar button {
+        margin: 10px 5px 0 0;
+      }
+
+      .grid,
+      .grid.two {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Discover Kozhikode</div>
+
+    <div>
+      <button id="home-button" class="active" onclick="showPage('home')">Home</button>
+      <button id="places-button" onclick="showPage('places')">Places</button>
+      <button id="legends-button" onclick="showPage('legends')">Legends</button>
+      <button id="plan-button" onclick="showPage('plan')">Plan Visit</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div>
+        <p style="color:#f5bd45; font-weight:bold; letter-spacing:2px;">
+          KERALA · MALABAR COAST
+        </p>
+
+        <h1>Kozhikode</h1>
+
+        <p>
+          Discover historic beaches, spice-trade heritage, legendary stories,
+          colourful streets, traditional crafts, and Malabar food.
+        </p>
+
+        <button onclick="showPage('places')">Explore Kozhikode</button>
+      </div>
+    </div>
+
+    <main class="container">
+      <h2>Welcome to Kozhikode</h2>
+
+      <p class="description">
+        Kozhikode, also known as Calicut, is a historic coastal city in Kerala.
+        It is famous for its maritime trade history, beaches, Malabar cuisine,
+        traditional shipbuilding, and welcoming culture.
+      </p>
+
+      <section class="grid">
+        <div class="info-box">
+          <h3>🌊 Beaches</h3>
+          <p>Visit Kozhikode Beach, Kappad Beach, and Beypore for sunset views and coastal experiences.</p>
+        </div>
+
+        <div class="info-box">
+          <h3>⛵ Heritage</h3>
+          <p>Discover the Zamorin history, Mananchira Square, old markets, and Beypore's uru shipbuilding craft.</p>
+        </div>
+
+        <div class="info-box">
+          <h3>🍛 Food</h3>
+          <p>Try Kozhikode biryani, halwa, pathiri, seafood, banana snacks, and Sulaimani tea.</p>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- PLACES -->
+  <section id="places" class="page">
+    <div class="hero">
+      <div>
+        <h1>Places to Visit</h1>
+        <p>Beaches, markets, heritage locations, and natural beauty in Kozhikode.</p>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="grid">
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Kozhikode Beach">
+          <div class="card-content">
+            <div class="tag">Beach</div>
+            <h3>Kozhikode Beach</h3>
+            <p>Popular for sunset views, food stalls, walking, and the historic pier.</p>
+            <a class="map-link" href="https://www.google.com/maps?q=Kozhikode+Beach" target="_blank">
+              Open location in Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Kappad Beach">
+          <div class="card-content">
+            <div class="tag">Historic Beach</div>
+            <h3>Kappad Beach</h3>
+            <p>A historic coastal location associated with Vasco da Gama's arrival in 1498.</p>
+            <a class="map-link" href="https://www.google.com/maps?q=Kappad+Beach" target="_blank">
+              Open location in Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80" alt="Beypore">
+          <div class="card-content">
+            <div class="tag">Port and Craft</div>
+            <h3>Beypore</h3>
+            <p>Known for the traditional wooden ships called urus and the historic port culture.</p>
+            <a class="map-link" href="https://www.google.com/maps?q=Beypore+Kozhikode" target="_blank">
+              Open location in Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80" alt="Mananchira Square">
+          <div class="card-content">
+            <div class="tag">Heritage</div>
+            <h3>Mananchira Square</h3>
+            <p>A landscaped public square surrounding the historic Mananchira tank.</p>
+            <a class="map-link" href="https://www.google.com/maps?q=Mananchira+Square+Kozhikode" target="_blank">
+              Open location in Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="SM Street">
+          <div class="card-content">
+            <div class="tag">Market</div>
+            <h3>SM Street</h3>
+            <p>Sweet Meat Street is famous for Kozhikode halwa, shops, local food, and textiles.</p>
+            <a class="map-link" href="https://www.google.com/maps?q=SM+Street+Kozhikode" target="_blank">
+              Open location in Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=80" alt="Thusharagiri Waterfalls">
+          <div class="card-content">
+            <div class="tag">Nature</div>
+            <h3>Thusharagiri Waterfalls</h3>
+            <p>A beautiful waterfall area surrounded by hills, forests, and trekking paths.</p>
+            <a class="map-link" href="https://www.google.com/maps?q=Thusharagiri+Waterfalls" target="_blank">
+              Open location in Google Maps →
+            </a>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </section>
+
+  <!-- LEGENDS -->
+  <section id="legends" class="page">
+    <div class="hero">
+      <div>
+        <h1>Legends of Kozhikode</h1>
+        <p>Stories from the coast, the Zamorin kingdom, and North Malabar traditions.</p>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="notice">
+        These are historical and oral-tradition stories. Some legends may have different versions.
+      </div>
+
+      <div class="story">
+        <h2>The Rise of the Zamorin</h2>
+        <p>
+          Kozhikode grew powerful under the Samoothiris, also known as the
+          Zamorins. Their kingdom became one of the most important centres of
+          trade on the Malabar coast, welcoming merchants from many countries.
+        </p>
+      </div>
+
+      <div class="story">
+        <h2>The Story of Kappad Beach</h2>
+        <p>
+          Kappad is remembered as the beach where Vasco da Gama landed in 1498.
+          This event connected Kozhikode to a major turning point in world
+          maritime history.
+        </p>
+      </div>
+
+      <div class="story">
+        <h2>Heroes of the Northern Ballads</h2>
+        <p>
+          North Malabar is famous for the Vadakkan Pattukal, or Northern Ballads.
+          These oral stories celebrate legendary figures such as Thacholi Othenan,
+          Aromal Chekavar, Unniyarcha, and Chandu.
+        </p>
+      </div>
+
+      <div class="story">
+        <h2>A City of Shared Cultures</h2>
+        <p>
+          Kozhikode's history was shaped by Indian, Arab, Chinese, and European
+          traders. Its culture includes Mappila songs, Oppana, Kolkali, local
+          crafts, festivals, and famous Malabar food.
+        </p>
+      </div>
+    </main>
+  </section>
+
+  <!-- PLAN VISIT -->
+  <section id="plan" class="page">
+    <div class="hero">
+      <div>
+        <h1>Plan Your Visit</h1>
+        <p>A simple travel guide for exploring Kozhikode.</p>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="grid two">
+        <div class="info-box">
+          <h2>Day One</h2>
+          <ul>
+            <li>Visit Mananchira Square.</li>
+            <li>Walk through SM Street.</li>
+            <li>Try Kozhikode halwa and Sulaimani tea.</li>
+            <li>Visit Kozhikode Beach at sunset.</li>
+            <li>Have Malabar biryani for dinner.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h2>Day Two</h2>
+          <ul>
+            <li>Visit Kappad Beach.</li>
+            <li>Explore Beypore and uru shipbuilding.</li>
+            <li>Try seafood or traditional Malabar food.</li>
+            <li>Visit Thusharagiri Waterfalls or Kadalundi.</li>
+            <li>Return to the city in the evening.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h2 style="margin-top: 45px;">Kozhikode Beach Map</h2>
+
+      <iframe
+        class="map"
+        src="https://www.google.com/maps?q=Kozhikode%20Beach&output=embed"
+        loading="lazy">
+      </iframe>
+    </main>
+  </section>
+
+  <footer>
+    <p>© 2026 Discover Kozhikode Tourism</p>
+    <p>Images require an internet connection.</p>
+  </footer>
+
+  <script>
+    function showPage(pageName) {
+      const pages = document.querySelectorAll(".page");
+      const buttons = document.querySelectorAll(".navbar button");
+
+      pages.forEach(function(page) {
+        page.classList.remove("active");
+      });
+
+      buttons.forEach(function(button) {
+        button.classList.remove("active");
+      });
+
+      document.getElementById(pageName).classList.add("active");
+      document.getElementById(pageName + "-button").classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+  </script>
+
+</body>
+</html>
